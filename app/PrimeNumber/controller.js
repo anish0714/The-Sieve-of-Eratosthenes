@@ -1,3 +1,6 @@
+// largest input accepted, so one request can't tie up the server
+const MAX_N = 1000000;
+
 // get median by id
 exports.getMedian = async (req, res) => {
   try {
@@ -7,6 +10,13 @@ exports.getMedian = async (req, res) => {
       return res.status(200).json({
         status: false,
         msg: "please enter a valid input greater than 2",
+      });
+    }
+
+    if (n > MAX_N) {
+      return res.status(200).json({
+        status: false,
+        msg: `please enter a number no greater than ${MAX_N}`,
       });
     }
 
